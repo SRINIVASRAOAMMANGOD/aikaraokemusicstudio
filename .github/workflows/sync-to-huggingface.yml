@@ -43,6 +43,8 @@ jobs:
 
       - name: Commit and Push to Hugging Face
         working-directory: hf-repo
+        env:
+          GITHUB_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           git config user.name "GitHub Actions"
           git config user.email "github-actions@github.com"
@@ -50,7 +52,7 @@ jobs:
           git add -A
 
           if ! git diff --cached --quiet; then
-            git commit -m "Automated sync from GitHub"
+            git commit -m "Pushed from GitHub: ${GITHUB_COMMIT_MESSAGE}"
             git push origin HEAD
           else
             echo "Repositories are already synchronized."
