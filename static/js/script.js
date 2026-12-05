@@ -125,6 +125,8 @@ function initSectionVisibility() {
  * Initialize mobile menu toggle
  */
 function initMobileMenu() {
+    const navbar = document.querySelector('.navbar');
+    if (navbar && navbar.dataset.mobileMenuInit === 'true') return;
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
     

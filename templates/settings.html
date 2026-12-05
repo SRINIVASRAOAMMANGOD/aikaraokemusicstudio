@@ -264,7 +264,7 @@ const DEFAULT_SETTINGS = {
     cpu_threads:         4,
     use_gpu:             true,
     auto_cleanup:        true,
-    theme:               'dark',
+    theme:               'light',
     accent_color:        '#0f766e',
     waveform_colors:     'default',
     show_animations:     true,
@@ -297,25 +297,16 @@ function showToast(msg, type = 'info') {
 
 // ── apply theme + fixed brand accent ───────────────────────────────────────────
 function applyTheme(theme) {
-    const pref = theme === 'auto'
-        ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-        : theme;
-    document.documentElement.setAttribute('data-theme', pref);
-    // Swap CSS variables if you have a light theme definition; fallback is no-op
-    if (pref === 'light') {
-        document.body.classList.add('theme-light');
-        document.body.classList.remove('theme-dark');
-    } else {
-        document.body.classList.add('theme-dark');
-        document.body.classList.remove('theme-light');
-    }
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.body.classList.add('theme-light');
+    document.body.classList.remove('theme-dark');
 }
 
 function applyBrandAccent() {
     // Keep brand color consistent site-wide.
-    document.documentElement.style.setProperty('--primary-color', '#0f766e');
-    document.documentElement.style.setProperty('--primary-light', '#2dd4bf');
-    document.documentElement.style.setProperty('--primary-dark', '#115e59');
+    document.documentElement.style.setProperty('--primary-color', '#5b46e5');
+    document.documentElement.style.setProperty('--primary-light', '#5b46e5');
+    document.documentElement.style.setProperty('--primary-dark', '#4834c9');
 }
 
 function applyAnimations(enabled) {
@@ -397,7 +388,7 @@ function collectSettings() {
         cpu_threads:        parseInt(val('cpu-threads') || '4'),
         use_gpu:            chk('use-gpu'),
         auto_cleanup:       chk('auto-cleanup'),
-        theme:              val('theme')              || 'dark',
+        theme:              val('theme')              || 'light',
         accent_color:       '#0f766e',
         waveform_colors:    val('waveform-colors')    || 'default',
         show_animations:    chk('show-animations'),

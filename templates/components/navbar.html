@@ -44,7 +44,7 @@
       menu.classList.remove('active');
       toggle.classList.remove('active');
       body.classList.remove('nav-open');
-      menu.style.transform = 'translateX(-100%)';
+      menu.style.transform = '';
       toggle.setAttribute('aria-expanded', 'false');
     }
 
@@ -52,7 +52,6 @@
       menu.classList.add('active');
       toggle.classList.add('active');
       body.classList.add('nav-open');
-      menu.style.transform = 'translateX(0)';
       toggle.setAttribute('aria-expanded', 'true');
     }
 
@@ -79,10 +78,12 @@
       }
     }, false);
 
-    // Close on link click
+    // Close on link click (only if mobile drawer is open)
     menu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        closeMenu();
+        if (menu.classList.contains('active')) {
+          closeMenu();
+        }
       }, false);
     });
 
