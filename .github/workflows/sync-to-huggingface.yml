@@ -1,0 +1,57 @@
+
+name: Sync GitHub to Hugging Face
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: huggingface-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout GitHub Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup Git LFS
+        run: git lfs install
+
+      - name: Clone Hugging Face Repository
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git clone \
+            https://user:${HF_TOKEN}@huggingface.co/spaces/Srinivashugfacinging/ai-karaoke-studio \
+            hf-repo
+
+      - name: Synchronize Repository Files
+        run: |
+          rsync -av --delete \
+            --exclude='/README.md' \
+            --exclude='/.git/' \
+            --exclude='/hf-repo/' \
+            ./ hf-repo/
+
+      - name: Commit and Push to Hugging Face
+        working-directory: hf-repo
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "github-actions@github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Automated sync from GitHub"
+            git push origin HEAD
+          else
+            echo "Repositories are already synchronized."
+          fi
